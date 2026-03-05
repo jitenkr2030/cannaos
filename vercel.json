@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "name": "cannabis-os",
+  "buildCommand": "rm -rf .next && prisma generate && next build",
+  "installCommand": "bun install",
+  "framework": "nextjs",
+  "outputDirectory": ".next",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "functions": {
+    "app/api/**/*.ts": {
+      "maxDuration": 30
+    }
+  },
+  "env": {
+    "NEXTAUTH_URL": "https://cannabis-os.vercel.app",
+    "NEXTAUTH_SECRET": "@nextauth_secret",
+    "DATABASE_URL": "@database_url",
+    "CASHFREE_CLIENT_ID": "@cashfree_client_id",
+    "CASHFREE_CLIENT_SECRET": "@cashfree_client_secret",
+    "CASHFREE_WEBHOOK_SECRET": "@cashfree_webhook_secret",
+    "CASHFREE_ENVIRONMENT": "@cashfree_environment",
+    "NODE_ENV": "production",
+    "APP_URL": "https://cannabis-os.vercel.app",
+    "JWT_SECRET": "@jwt_secret",
+    "ENCRYPTION_KEY": "@encryption_key",
+    "LOG_LEVEL": "@log_level",
+    "ANALYTICS_ID": "@analytics_id",
+    "RATE_LIMIT_WINDOW_MS": "@rate_limit_window_ms",
+    "RATE_LIMIT_MAX_REQUESTS": "@rate_limit_max_requests",
+    "CORS_ORIGIN": "@cors_origin"
+  },
+  "build": {
+    "env": {
+      "NEXT_TELEMETRY_DISABLED": "1"
+    }
+  },
+  "git": {
+    "deploymentEnabled": true
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/$1"
+    }
+  ]
+}
